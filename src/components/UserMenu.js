@@ -40,6 +40,7 @@ export default function UserMenu() {
           </div>
         </div>
         <ul tabIndex={0} className="menu dropdown-content z-50 mt-3 w-48 rounded-box bg-base-200 p-2 shadow">
+          <li><Link href="/profile" onClick={closeMenu}>My Profile</Link></li>
           <li><Link href="/create-event" onClick={closeMenu}>Create Event</Link></li>
           <li><Link href="/manage-events" onClick={closeMenu}>Manage Events</Link></li>
           <li><Link href="/joined-events" onClick={closeMenu}>Joined Events</Link></li>

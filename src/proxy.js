@@ -12,5 +12,5 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/create-event", "/manage-events", "/joined-events"],
+  matcher: ["/create-event", "/manage-events", "/joined-events", "/profile"],
 };
