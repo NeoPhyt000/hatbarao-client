@@ -1,7 +1,4 @@
-echo "# hatbarao-client" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
+
 # HatBarao
 
 A community platform to create, discover and join social service events.
