@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/lib/events";
 import EditEventButton from "@/components/EditEventButton";
+import DeleteEventButton from "@/components/DeleteEventButton";
 
 export default function ManageEventsPage() {
   const [events, setEvents] = useState(null);
@@ -52,6 +53,7 @@ export default function ManageEventsPage() {
                     <div className="flex gap-2">
                       <Link href={`/events/${event._id}`} className="btn btn-sm">View</Link>
                       <EditEventButton event={event} onDone={loadEvents} />
+                      <DeleteEventButton event={event} onDone={loadEvents} />
                     </div>
                   </td>
                 </tr>
