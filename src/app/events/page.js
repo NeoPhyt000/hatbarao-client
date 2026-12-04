@@ -3,18 +3,46 @@
 import { useEffect, useState } from "react";
 import EventCard from "@/components/EventCard";
 import { apiFetch } from "@/lib/api";
+import { eventTypes } from "@/lib/events";
 
 export default function EventsPage() {
   const [events, setEvents] = useState(null);
   const [error, setError] = useState("");
 
+    const [search, setSearch] = useState("");
+  const [type, setType] = useState("");
+
   useEffect(() => {
-    apiFetch("/events").then(setEvents).catch((err) => setError(err.message));
-  }, []);
+    let ignore = false;
+    const timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ search, type });
+        const data = await apiFetch(`/events?${params}`);
+        if (!ignore) {
+          setEvents(data);
+          setError("");
+        }
+      } catch (err) {
+        if (!ignore) setError(err.message);
+      }
+    }, 400);
+
+    return () => {
+      ignore = true;
+      clearTimeout(timer);
+    };
+  }, [search, type]);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="mb-8 text-center text-3xl font-bold">Upcoming Events</h1>
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row">
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by title" aria-label="Search by title" className="input w-full" />
+        <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Event type" className="select w-full sm:w-60">
+          <option value="">All categories</option>
+          {eventTypes.map((item) => <option key={item}>{item}</option>)}
+        </select>
+      </div>
       {error ? (
         <p className="text-center text-error">{error}</p>
       ) : !events ? (
