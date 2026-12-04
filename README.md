@@ -6,7 +6,7 @@ git commit -m "first commit"
 
 A community platform to create, discover and join social service events.
 
-**Live Site:**
+**Live Site:**  https://hatbarao-client.vercel.app
 
 ## Features
 - Email/password and Google authentication
