@@ -10,3 +10,10 @@ export function validateEvent(data) {
   if (data.eventDate < getTomorrow()) return "Event date must be in the future";
   return null;
 }
+
+export const formatDate = (date) =>
+  new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
