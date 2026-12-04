@@ -1,11 +1,12 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/lib/events";
+import JoinButton from "@/components/JoinButton";
 
-export default function EventDetailsPage() {
+function EventDetails() {
   const { id } = useParams();
   const [event, setEvent] = useState(null);
   const [error, setError] = useState("");
@@ -26,6 +27,15 @@ export default function EventDetailsPage() {
       <p>📅 {formatDate(event.eventDate)}</p>
       <p>👤 Organized by {event.creatorName}</p>
       <p className="mt-6 whitespace-pre-line leading-relaxed">{event.description}</p>
+    <JoinButton eventId={event._id} />
     </main>
+  );
+}
+
+export default function EventDetailsPage() {
+  return (
+    <Suspense fallback={<span className="loading loading-spinner loading-lg mx-auto my-20 block" />}>
+      <EventDetails />
+    </Suspense>
   );
 }
