@@ -24,6 +24,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
+import { Toaster } from "react-hot-toast";
 
 export const metadata = {
   title: site.name,
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
+        <Toaster position="top-center" />
       </body>
     </html>
   );
