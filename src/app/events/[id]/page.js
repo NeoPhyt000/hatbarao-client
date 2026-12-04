@@ -26,6 +26,7 @@ function EventDetails() {
       <p className="mt-3">📍 {event.location}</p>
       <p>📅 {formatDate(event.eventDate)}</p>
       <p>👤 Organized by {event.creatorName}</p>
+      <p className="break-all">✉️ {event.creatorEmail}</p>
       <p className="mt-6 whitespace-pre-line leading-relaxed">{event.description}</p>
     <JoinButton eventId={event._id} />
     </main>

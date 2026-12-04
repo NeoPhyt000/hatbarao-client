@@ -9,6 +9,7 @@ export default function EventForm({ initialValues = {}, onSubmit, buttonText }) 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.target;
     const data = Object.fromEntries(new FormData(e.target));
     const message = validateEvent(data);
     if (message) return toast.error(message);
@@ -16,6 +17,7 @@ export default function EventForm({ initialValues = {}, onSubmit, buttonText }) 
     setLoading(true);
     try {
       await onSubmit(data);
+      form.reset();
     } catch (error) {
       toast.error(error.message);
     } finally {

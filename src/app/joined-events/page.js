@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import EventCard from "@/components/EventCard";
-import { apiFetch } from "@/lib/api";
+import EventGrid from "@/components/EventGrid";
 import EventGridSkeleton from "@/components/EventGridSkeleton";
+import { apiFetch } from "@/lib/api";
 
 export default function JoinedEventsPage() {
   const [events, setEvents] = useState(null);
@@ -18,7 +18,8 @@ export default function JoinedEventsPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="mb-8 text-center text-3xl font-bold">Joined Events</h1>
+      <h1 className="mb-8 text-center text-3xl font-bold text-primary">Joined Events</h1>
+
       {error ? (
         <p className="text-center text-error">{error}</p>
       ) : !events ? (
@@ -28,9 +29,7 @@ export default function JoinedEventsPage() {
           You have not joined any event yet. <Link href="/events" className="link link-primary">Explore events</Link>
         </p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => <EventCard key={event._id} event={event} />)}
-        </div>
+        <EventGrid events={events} />
       )}
     </main>
   );
