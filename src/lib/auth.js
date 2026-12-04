@@ -3,6 +3,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 import { validatePassword } from "./validatePassword";
+import { jwt } from "better-auth/plugins";
 
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db("hatbarao");
@@ -23,4 +24,5 @@ export const auth = betterAuth({
       if (message) throw new APIError("BAD_REQUEST", { message });
     }),
   },
+   plugins: [jwt()],
 });
