@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FaHandsHelping } from "react-icons/fa";
 import { site } from "@/lib/site";
 import ThemeToggle from "./Themetoggle";
+import UserMenu from "./UserMenu";
 
 export default function Navbar() {
   return (
@@ -18,9 +19,9 @@ export default function Navbar() {
             Upcoming Events
           </Link>
           <ThemeToggle/>
-          <Link href="/login" className="btn btn-primary btn-sm">
+          <UserMenu href="/login" className="btn btn-primary btn-sm">
             Login
-          </Link>
+          </UserMenu>
         </div>
       </nav>
     </header>
