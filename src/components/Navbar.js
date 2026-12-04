@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaHandsHelping } from "react-icons/fa";
 import { site } from "@/lib/site";
-import ThemeToggle from "./ThemeToggle";
+import ThemeToggle from "./Themetoggle";
 import UserMenu from "./UserMenu";
 
 export default function Navbar() {
