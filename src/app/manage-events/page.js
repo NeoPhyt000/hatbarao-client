@@ -7,6 +7,7 @@ import { formatDate } from "@/lib/events";
 import EditEventButton from "@/components/EditEventButton";
 import DeleteEventButton from "@/components/DeleteEventButton";
 
+
 export default function ManageEventsPage() {
   const [events, setEvents] = useState(null);
   const [error, setError] = useState("");

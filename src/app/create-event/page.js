@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import EventForm from "@/components/EventForm";
 import { apiFetch } from "@/lib/api";
 
+
 export default function CreateEventPage() {
   const router = useRouter();
 

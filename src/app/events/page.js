@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import EventCard from "@/components/EventCard";
 import { apiFetch } from "@/lib/api";
 import { eventTypes } from "@/lib/events";
+import EventGridSkeleton from "@/components/EventGridSkeleton";
 
 export default function EventsPage() {
   const [events, setEvents] = useState(null);
@@ -46,7 +47,7 @@ export default function EventsPage() {
       {error ? (
         <p className="text-center text-error">{error}</p>
       ) : !events ? (
-        <span className="loading loading-spinner loading-lg mx-auto block" />
+        <EventGridSkeleton />
       ) : events.length === 0 ? (
         <p className="text-center">No upcoming events found.</p>
       ) : (

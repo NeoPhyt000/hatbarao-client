@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import EventCard from "./EventCard";
 import SectionHeading from "./SectionHeading";
 import { apiFetch } from "@/lib/api";
+import EventGridSkeleton from "@/components/EventGridSkeleton";
 
 export default function RecentEvents() {
   const [events, setEvents] = useState(null);
@@ -19,7 +20,7 @@ export default function RecentEvents() {
       {error ? (
         <p className="text-center text-error">{error}</p>
       ) : !events ? (
-        <span className="loading loading-spinner loading-lg mx-auto block" />
+        <EventGridSkeleton />
       ) : events.length === 0 ? (
         <p className="text-center">No upcoming events yet.</p>
       ) : (

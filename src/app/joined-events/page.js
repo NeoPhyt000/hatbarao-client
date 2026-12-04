@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import EventCard from "@/components/EventCard";
 import { apiFetch } from "@/lib/api";
+import EventGridSkeleton from "@/components/EventGridSkeleton";
 
 export default function JoinedEventsPage() {
   const [events, setEvents] = useState(null);
@@ -21,7 +22,7 @@ export default function JoinedEventsPage() {
       {error ? (
         <p className="text-center text-error">{error}</p>
       ) : !events ? (
-        <span className="loading loading-spinner loading-lg mx-auto block" />
+        <EventGridSkeleton />
       ) : events.length === 0 ? (
         <p className="text-center">
           You have not joined any event yet. <Link href="/events" className="link link-primary">Explore events</Link>
