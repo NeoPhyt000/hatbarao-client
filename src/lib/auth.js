@@ -4,8 +4,19 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 import { validatePassword } from "./validatePassword";
 import { jwt } from "better-auth/plugins";
+import { attachDatabasePool } from "@vercel/functions";
 
 const client = new MongoClient(process.env.MONGODB_URI);
+attachDatabasePool(client);
+
+let connecting;
+export function connectDB() {
+  connecting ??= client.connect().catch((error) => {
+    connecting = undefined;
+    throw error;
+  });
+  return connecting;
+}
 const db = client.db("hatbarao");
 
 export const auth = betterAuth({

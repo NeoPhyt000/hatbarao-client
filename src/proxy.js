@@ -1,9 +1,8 @@
+import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
 
-export async function proxy(request) {
-  const session = await auth.api.getSession({ headers: request.headers });
-  if (!session) {
+export function proxy(request) {
+  if (!getSessionCookie(request)) {
     const url = new URL("/login", request.url);
     url.searchParams.set("redirect", request.nextUrl.pathname);
     return NextResponse.redirect(url);
